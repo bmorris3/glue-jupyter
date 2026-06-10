@@ -1,5 +1,3 @@
-import skimage.measure
-
 from glue_jupyter.bqplot.image.state import BqplotImageLayerState
 from glue.viewers.image.layer_artist import BaseImageLayerArtist, ImageLayerArtist, ImageSubsetArray
 from glue.viewers.image.state import ImageSubsetLayerState
@@ -82,6 +80,7 @@ class BqplotImageLayerArtist(ImageLayerArtist):
         self.redraw()
 
     def _update_contour_lines(self):
+        import skimage.measure
         if not self.contour_artist.visible:
             return  # don't compute if not visible
         contour_data = self.get_image_data()
